@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <!-- Avast blocked the old path bin\Debug\net8.0-windows\XteamLuaTools.exe,
+         so keep the output flat: bin\Debug\XteamLuaTools.exe -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWPF>true</UseWPF>
+    <AssemblyTitle>KyroBytes Lua Tools</AssemblyTitle>
+    <AssemblyDescription>Modern Lua Compiler and Decompiler</AssemblyDescription>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <StartupObject>KyroBytesLuaTools.Program</StartupObject>
+    <DefaultItemExcludes>$(DefaultItemExcludes);design-previews\**;Tests\**;artifacts\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="10.0.16" />
+    <FrameworkReference Update="Microsoft.WindowsDesktop.App.WPF" RuntimeFrameworkVersion="10.0.16" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.142" />
+    <PackageReference Include="MaterialDesignThemes" Version="5.3.2" />
+    <PackageReference Include="MaterialDesignColors" Version="5.3.2" />
+    <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\app.ico" />
+    <Resource Include="Resources\Icons\*.svg" />
+  </ItemGroup>
+
+  <!-- Copy Lua decompiler tools to output directory -->
+  <ItemGroup>
+    <None Remove="LuaTools\java21\**" />
+    <None Update="LuaTools\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="EnsureLuaToolsDirectory" BeforeTargets="Build">
+    <MakeDir Directories="$(OutputPath)LuaTools" Condition="!Exists('$(OutputPath)LuaTools')" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="SharpVectors.Wpf" Version="1.8.6" />
+  </ItemGroup>
+</Project>

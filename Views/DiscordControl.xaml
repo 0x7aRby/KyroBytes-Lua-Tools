@@ -1,0 +1,76 @@
+<UserControl x:Class="KyroBytesLuaTools.Views.DiscordControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:svg="http://sharpvectors.codeplex.com/svgc/"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:controls="clr-namespace:KyroBytesLuaTools.Controls"
+             mc:Ignorable="d" d:DesignHeight="640" d:DesignWidth="940"
+             Background="Transparent" Foreground="{StaticResource TextPrimary}"
+             Loaded="Page_Loaded" Unloaded="Page_Unloaded" IsVisibleChanged="Page_IsVisibleChanged">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  Padding="0,0,3,8" CanContentScroll="False" Focusable="False">
+        <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+            <StackPanel x:Name="PageHeading" Margin="0,0,0,24">
+                <TextBlock Text="Community" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="Get help, share feedback and follow KyroBytes updates." Style="{StaticResource PageSubtitle}" />
+            </StackPanel>
+
+            <materialDesign:Card x:Name="CommunityHero" Style="{StaticResource PanelCard}"
+                                 Padding="30" UniformCornerRadius="26" ClipContent="True"
+                                 Foreground="{StaticResource TextPrimary}" BorderBrush="{StaticResource BorderStrong}">
+                <materialDesign:Card.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1C2543" Offset="0" />
+                        <GradientStop Color="#111D2A" Offset="0.65" />
+                        <GradientStop Color="#132723" Offset="1" />
+                    </LinearGradientBrush>
+                </materialDesign:Card.Background>
+                <StackPanel>
+                    <Border Width="64" Height="64" CornerRadius="22" Background="#5865F2" HorizontalAlignment="Left" Margin="0,0,0,22">
+                        <svg:SvgViewbox Source="/Resources/Icons/discord.svg" Width="35" Height="35" IsHitTestVisible="False" />
+                    </Border>
+                    <TextBlock Text="KyroBytes on Discord" FontFamily="{StaticResource DisplayFont}" FontSize="28"
+                               FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" />
+                    <TextBlock Text="Ask a Lua question, report an issue or share what you're building."
+                               FontSize="13" LineHeight="21" Foreground="{StaticResource TextSecondary}"
+                               TextWrapping="Wrap" Margin="0,10,0,0" />
+                    <WrapPanel Margin="0,24,-10,0">
+                        <Button Name="JoinDiscordButton" Style="{StaticResource PrimaryButton}" Width="174" Height="44"
+                                Padding="22,0" Margin="0,0,10,10" Click="JoinDiscordButton_Click"
+                                AutomationProperties.Name="Join the KyroBytes Discord server" AutomationProperties.LiveSetting="Polite">
+                            <controls:ActionButtonContent Text="Join Discord" ReservedText="Join Discord"
+                                                          IconSource="/Resources/Icons/external-link-dark.svg"
+                                                          IconPlacement="Right" IconSize="15" />
+                        </Button>
+                        <Button Name="CopyInviteButton" Style="{StaticResource ButtonBase}" Width="158" Height="44"
+                                Padding="18,0" Margin="0,0,10,10" Click="CopyInviteButton_Click"
+                                AutomationProperties.Name="Copy the Discord invite link" AutomationProperties.LiveSetting="Polite">
+                            <controls:ActionButtonContent Text="Copy invite" ReservedText="Copy invite"
+                                                          IconSource="/Resources/Icons/copy.svg"
+                                                          IconPlacement="Left" IconSize="15" />
+                        </Button>
+                    </WrapPanel>
+                    <TextBlock Text="discord.gg/KyroBytes" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                               Foreground="{StaticResource TextMuted}" Margin="0,5,0,0" />
+                </StackPanel>
+            </materialDesign:Card>
+
+            <Grid x:Name="SupportHint" Margin="6,24,6,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <svg:SvgViewbox Source="/Resources/Icons/messages-square.svg" Width="20" Height="20"
+                                VerticalAlignment="Top" IsHitTestVisible="False" Margin="0,2,12,0" />
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="For a faster answer" Style="{StaticResource CardTitle}" />
+                    <TextBlock Text="Include the tool you used, the file type and the exact error. Use Copy log to share the details."
+                               Style="{StaticResource CaptionText}" TextWrapping="Wrap" LineHeight="19" Margin="0,6,0,0" />
+                </StackPanel>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,181 @@
+<UserControl x:Class="KyroBytesLuaTools.Views.DecompilerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svg="http://sharpvectors.codeplex.com/svgc/"
+             xmlns:controls="clr-namespace:KyroBytesLuaTools.Controls"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" d:DesignHeight="640" d:DesignWidth="940"
+             Loaded="Workspace_Loaded" Unloaded="Workspace_Unloaded" Background="Transparent">
+    <UserControl.Resources>
+        <Style x:Key="RecoveryCard" TargetType="materialDesign:Card" BasedOn="{StaticResource PanelCard}">
+            <Setter Property="UniformCornerRadius" Value="24"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        </Style>
+        <Style x:Key="OptionDescription" TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel x:Name="HeroPanel" Margin="0,0,0,20">
+            <TextBlock Text="Decompiler" Style="{StaticResource PageTitle}" FontSize="28"/>
+            <TextBlock Text="Recover Lua 5.1–5.4 source from standard bytecode." Style="{StaticResource PageSubtitle}" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Focusable="False" Padding="0,0,4,4">
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+                <materialDesign:Card x:Name="InputPanel" Style="{StaticResource RecoveryCard}" VerticalAlignment="Top">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Files" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text=".luac / .luc" FontFamily="{StaticResource MonoFont}" FontSize="10.5"
+                                           Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <Button Name="ClearSelectionButton" Style="{StaticResource IconButton}" Click="ClearSelectionButton_Click"
+                                        Width="30" Height="30" ToolTip="Clear selection" AutomationProperties.Name="Clear selected files">
+                                    <controls:ActionButtonContent Text="Clear selection" IconSource="/Resources/Icons/x.svg" IconOnly="True"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid x:Name="InputDropZone" Height="104" AllowDrop="True" Background="Transparent"
+                              DragOver="InputDropZone_DragOver" DragLeave="InputDropZone_DragLeave" Drop="InputDropZone_Drop">
+                            <Rectangle x:Name="DropZoneRect" Style="{StaticResource DropZoneBorder}" RadiusX="18" RadiusY="18"
+                                       Fill="#0655E6D2" StrokeThickness="1" StrokeDashArray="4 4"/>
+                            <Border x:Name="DropZoneGlow" Background="#1555E6D2" CornerRadius="18" Opacity="0" IsHitTestVisible="False"/>
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <svg:SvgViewbox Source="/Resources/Icons/upload-accent.svg" Width="18" Height="18" Margin="0,0,9,0"/>
+                                    <TextBlock x:Name="DropZoneHeadline" Text="Drop compiled Lua files" FontSize="12"
+                                               Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Button Name="ChooseLuacFilesButton" Style="{StaticResource GhostButton}" Click="ChooseLuacFilesButton_Click"
+                                        Height="30" Padding="12,0" Foreground="{StaticResource AccentColor}" FontSize="12"
+                                        HorizontalAlignment="Center" Margin="0,7,0,0" AutomationProperties.Name="Browse for compiled Lua files">
+                                    <controls:ActionButtonContent Text="Browse files" IconSource="/Resources/Icons/folder-open-accent.svg" ReservedText="Files selected"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Add multiple files, or drop a folder." Style="{StaticResource CaptionText}" FontSize="11" Margin="0,10,0,0"/>
+                        <TextBlock x:Name="EmptySelectionText" Text="No files selected." Foreground="{StaticResource TextMuted}" FontSize="12" Margin="0,20,0,0"/>
+
+                        <Border x:Name="SelectionCard" Visibility="Collapsed" Margin="0,16,0,0">
+                            <StackPanel>
+                                <TextBlock x:Name="SelectionCountText" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="142" Focusable="False">
+                                    <ItemsControl x:Name="SelectedFileList">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="10,9" Margin="0,0,0,5" CornerRadius="12" Background="{StaticResource SurfaceInset}" ToolTip="{Binding FullPath}">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                        <svg:SvgViewbox Source="/Resources/Icons/file-code-2.svg" Width="16" Height="16" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                                        <TextBlock Grid.Column="1" Text="{Binding Name}" Foreground="{StaticResource TextPrimary}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </materialDesign:Card>
+
+                <materialDesign:Card x:Name="RecoveryPanel" Grid.Column="2" Style="{StaticResource RecoveryCard}" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="Output" Style="{StaticResource CardTitle}" Margin="0,0,0,16"/>
+                        <TextBlock Text="Formatted Lua source" Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                        <TextBlock Text="Recovery depends on the bytecode and available debug information. Original comments are not stored in bytecode." Style="{StaticResource OptionDescription}"/>
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,14,0">
+                                <TextBlock Text="Include recovery notes" FontSize="12" FontWeight="Medium"/>
+                                <TextBlock Text="Add the detected Lua version to the output." Style="{StaticResource OptionDescription}"/>
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Name="PreserveCommentsToggle" Style="{StaticResource SwitchToggle}" IsChecked="True"
+                                          VerticalAlignment="Center" AutomationProperties.Name="Include recovery notes"/>
+                        </Grid>
+                        <TextBlock Text="Available debug names are kept automatically. Recovery is saved only after validation." Style="{StaticResource OptionDescription}" Margin="0,14,0,0"/>
+                        <Button Name="DecompileButton" Style="{StaticResource PrimaryButton}" Height="44" Margin="0,20,0,0"
+                                Click="DecompileButton_Click" AutomationProperties.Name="Decompile selected files">
+                            <controls:ActionButtonContent Text="Decompile files" IconSource="/Resources/Icons/arrow-right-dark.svg"
+                                                          IconPlacement="Right" IconSize="15" ReservedText="Decompiling…"/>
+                        </Button>
+                        <Button x:Name="CancelDecompileButton" Style="{StaticResource GhostButton}" Visibility="Collapsed" Height="32" Margin="0,6,0,0" Click="CancelDecompileButton_Click" AutomationProperties.Name="Cancel decompilation"><controls:ActionButtonContent Text="Cancel" ReservedText="Cancelling…" IconSource="/Resources/Icons/x.svg"/></Button>
+                    </StackPanel>
+                </materialDesign:Card>
+
+                <materialDesign:Card x:Name="ActivityPanel" Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource RecoveryCard}" Margin="0,16,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Activity" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" x:Name="StatusContainer" Style="{StaticResource StatusChip}" Padding="11,6" AutomationProperties.LiveSetting="Polite">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="{StaticResource TextMuted}" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="StatusText" Text="Ready" FontSize="11" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="WorkflowResultText" Text="Select compiled Lua files to begin."
+                                   FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,11,0,0"/>
+                        <StackPanel x:Name="ProcessingIndicator" Visibility="Collapsed" Margin="0,13,0,0">
+                            <ProgressBar x:Name="SessionProgress" Height="4" Maximum="1" Value="0" AutomationProperties.Name="Decompilation progress"/>
+                            <TextBlock x:Name="WorkflowInputCount" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,7,0,0"/>
+                        </StackPanel>
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+                                <TextBlock Text="Each recovery is saved in its own output folder." FontSize="11" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Name="OpenDecompilerOutputButton" Style="{StaticResource ButtonBase}" Height="34" Padding="12,0"
+                                    Click="OpenDecompilerOutputButton_Click" ToolTip="Open the output folder on your Desktop" AutomationProperties.Name="Open output folder">
+                                <controls:ActionButtonContent Text="Open folder" IconSource="/Resources/Icons/folder-open.svg" ReservedText="Open folder"/>
+                            </Button>
+                        </Grid>
+
+                        <Expander x:Name="SessionLogExpander" Margin="0,16,0,0" IsExpanded="False" Foreground="{StaticResource TextSecondary}">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <svg:SvgViewbox Source="/Resources/Icons/terminal.svg" Width="14" Height="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Session log" FontSize="12" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Expander.Header>
+                            <Grid Margin="0,10,0,0">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,6">
+                                    <Button Name="CopyDecompilerConsoleButton" Style="{StaticResource IconButton}" Click="CopyDecompilerConsoleButton_Click"
+                                            Width="30" Height="30" ToolTip="Copy log" AutomationProperties.Name="Copy console log">
+                                        <controls:ActionButtonContent Text="Copy log" IconSource="/Resources/Icons/copy.svg" IconOnly="True"/>
+                                    </Button>
+                                    <Button Name="ClearDecompilerConsoleButton" Style="{StaticResource IconButton}" Click="ClearDecompilerConsoleButton_Click"
+                                            Width="30" Height="30" ToolTip="Clear log" AutomationProperties.Name="Clear console log" Margin="4,0,0,0">
+                                        <controls:ActionButtonContent Text="Clear log" IconSource="/Resources/Icons/trash-2.svg" IconOnly="True"/>
+                                    </Button>
+                                </StackPanel>
+                                <Border Grid.Row="1" Background="{StaticResource SurfaceInset}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="16">
+                                    <TextBox Name="DecompilerConsoleOutput" Style="{StaticResource ConsoleTextBox}" FontSize="11" Height="176" BorderThickness="0"
+                                             Background="Transparent" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                             Text="Ready. Select or drop compiled Lua files to begin.&#x0a;" AutomationProperties.Name="Decompiler session log"/>
+                                </Border>
+                            </Grid>
+                        </Expander>
+                    </StackPanel>
+                </materialDesign:Card>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
