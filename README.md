@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/.NET-10.0-512BD4?labelColor=0D141D" alt=".NET 10.0" />
   <img src="https://img.shields.io/badge/Lua-5.1%20%7C%205.2%20%7C%205.3%20%7C%205.4-2C2D72?labelColor=0D141D" alt="Lua 5.1-5.4" />
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4?labelColor=0D141D" alt="Windows 10/11 x64" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34D399?labelColor=0D141D" alt="MIT License" /></a>
 </p>
 <!-- markdownlint-enable MD033 MD013 MD041 -->
 
@@ -147,4 +148,6 @@ To enable **KeyAuth API 1.2** authentication (`Sign in` / `Register` with licens
 ## Links
 
 - **Repository:** https://github.com/0x7aRby/KyroBytes-Lua-Tools
+- **Releases:** https://github.com/0x7aRby/KyroBytes-Lua-Tools/releases
+- **License:** [MIT](LICENSE)
 - **Arabic status note:** [`ANALYSIS_REPORT_AR.md`](ANALYSIS_REPORT_AR.md)
