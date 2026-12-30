@@ -1,0 +1,197 @@
+<Window x:Class="KyroBytesLuaTools.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:controls="clr-namespace:KyroBytesLuaTools.Controls"
+        Title="KyroBytes — Authentication" Icon="/Resources/app.ico"
+        Width="440" Height="560"
+        WindowStyle="SingleBorderWindow" ResizeMode="NoResize" AllowsTransparency="False"
+        Background="{StaticResource BgBase}"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="0" CornerRadius="0" GlassFrameThickness="1" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Custom dark caption bar matching StartupWindow -->
+        <TextBlock Text="KyroBytes" FontSize="11.5" FontWeight="SemiBold"
+                   Foreground="{StaticResource TextMuted}"
+                   VerticalAlignment="Center" Margin="20,0,0,0"/>
+        <Button Name="CloseButton" Style="{StaticResource CloseCaptionButton}"
+                HorizontalAlignment="Right" Margin="0,0,8,0"
+                Click="CloseButton_Click" ToolTip="Close"
+                AutomationProperties.Name="Close">
+            <controls:ActionButtonContent IconSource="/Resources/Icons/x.svg" IconOnly="True" IconSize="13"/>
+        </Button>
+
+        <StackPanel x:Name="ContentHost" Grid.Row="1" Margin="30,4,30,28" VerticalAlignment="Center">
+            <StackPanel.RenderTransform>
+                <TranslateTransform x:Name="ContentSlide" Y="0"/>
+            </StackPanel.RenderTransform>
+
+            <!-- Brand header -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <Image Source="/Resources/app.ico" Width="40" Height="40" Margin="0,0,14,0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="KyroBytes Lua Tools" Style="{StaticResource PageTitle}" FontSize="22"/>
+                    <TextBlock x:Name="SubtitleText"
+                               Text="Sign in with your KeyAuth account."
+                               Style="{StaticResource PageSubtitle}" FontSize="12" Margin="0,3,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Auth form card -->
+            <materialDesign:Card Style="{StaticResource PanelCard}" Padding="22">
+                <StackPanel>
+                    <!-- Mode Switcher (Sign in / Register) with center-out underline -->
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="SignInTabButton" Grid.Column="0"
+                                Style="{StaticResource GhostButton}"
+                                Height="36" FontSize="12.5" FontWeight="SemiBold"
+                                Foreground="{StaticResource AccentColor}"
+                                Click="SignInTabButton_Click">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Sign in" HorizontalAlignment="Center"/>
+                                <Border x:Name="SignInTabUnderline"
+                                        Height="2" Width="64" Margin="0,5,0,0"
+                                        CornerRadius="1"
+                                        Background="{StaticResource AccentColor}"
+                                        RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                    </Border.RenderTransform>
+                                </Border>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="RegisterTabButton" Grid.Column="1"
+                                Style="{StaticResource GhostButton}"
+                                Height="36" FontSize="12.5" FontWeight="SemiBold"
+                                Foreground="{StaticResource TextMuted}"
+                                Click="RegisterTabButton_Click">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Register" HorizontalAlignment="Center"/>
+                                <Border x:Name="RegisterTabUnderline"
+                                        Height="2" Width="64" Margin="0,5,0,0"
+                                        CornerRadius="1"
+                                        Background="{StaticResource AccentColor}"
+                                        Opacity="0"
+                                        RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform ScaleX="0" ScaleY="1"/>
+                                    </Border.RenderTransform>
+                                </Border>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- USERNAME -->
+                    <TextBlock x:Name="UsernameLabel" Text="USERNAME" Style="{StaticResource SectionLabel}" Margin="0,0,0,6"/>
+                    <Grid Margin="0,0,0,14">
+                        <TextBox x:Name="UsernameBox"
+                                 materialDesign:HintAssist.Hint="Enter your username"
+                                 materialDesign:HintAssist.IsFloating="False"
+                                 GotKeyboardFocus="Input_GotKeyboardFocus"
+                                 LostKeyboardFocus="Input_LostKeyboardFocus"/>
+                        <Border x:Name="UsernameUnderline"
+                                Height="2" Margin="6,0,6,0"
+                                VerticalAlignment="Bottom"
+                                CornerRadius="1"
+                                Background="{StaticResource AccentColor}"
+                                Opacity="0"
+                                IsHitTestVisible="False"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform ScaleX="0" ScaleY="1"/>
+                            </Border.RenderTransform>
+                        </Border>
+                    </Grid>
+
+                    <!-- PASSWORD -->
+                    <TextBlock x:Name="PasswordLabel" Text="PASSWORD" Style="{StaticResource SectionLabel}" Margin="0,0,0,6"/>
+                    <Grid Margin="0,0,0,14">
+                        <PasswordBox x:Name="PasswordBox"
+                                     Style="{StaticResource MaterialDesignOutlinedPasswordBox}"
+                                     Background="{StaticResource Surface3}"
+                                     Foreground="{StaticResource TextPrimary}"
+                                     BorderBrush="{StaticResource BorderBrush}"
+                                     CaretBrush="{StaticResource AccentColor}"
+                                     Padding="11,8"
+                                     FontSize="13"
+                                     materialDesign:TextFieldAssist.TextFieldCornerRadius="10"
+                                     materialDesign:HintAssist.Hint="Enter your password"
+                                     materialDesign:HintAssist.IsFloating="False"
+                                     GotKeyboardFocus="Input_GotKeyboardFocus"
+                                     LostKeyboardFocus="Input_LostKeyboardFocus"/>
+                        <Border x:Name="PasswordUnderline"
+                                Height="2" Margin="6,0,6,0"
+                                VerticalAlignment="Bottom"
+                                CornerRadius="1"
+                                Background="{StaticResource AccentColor}"
+                                Opacity="0"
+                                IsHitTestVisible="False"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform ScaleX="0" ScaleY="1"/>
+                            </Border.RenderTransform>
+                        </Border>
+                    </Grid>
+
+                    <!-- LICENSE KEY (shown in Register mode) -->
+                    <StackPanel x:Name="KeySection" Visibility="Collapsed" Margin="0,0,0,14">
+                        <TextBlock x:Name="KeyLabel" Text="LICENSE KEY" Style="{StaticResource SectionLabel}" Margin="0,0,0,6"/>
+                        <Grid>
+                            <TextBox x:Name="KeyBox"
+                                     FontFamily="{StaticResource MonoFont}"
+                                     materialDesign:HintAssist.Hint="XXXX-XXXX-XXXX-XXXX"
+                                     materialDesign:HintAssist.IsFloating="False"
+                                     GotKeyboardFocus="Input_GotKeyboardFocus"
+                                     LostKeyboardFocus="Input_LostKeyboardFocus"/>
+                            <Border x:Name="KeyUnderline"
+                                    Height="2" Margin="6,0,6,0"
+                                    VerticalAlignment="Bottom"
+                                    CornerRadius="1"
+                                    Background="{StaticResource AccentColor}"
+                                    Opacity="0"
+                                    IsHitTestVisible="False"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform ScaleX="0" ScaleY="1"/>
+                                </Border.RenderTransform>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+
+                    <TextBlock x:Name="StatusText"
+                               Visibility="Collapsed"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,12"
+                               Foreground="{StaticResource DangerColor}"/>
+
+                    <Button x:Name="SubmitButton"
+                            Style="{StaticResource PrimaryButton}"
+                            Height="44"
+                            Margin="0,4,0,0"
+                            IsDefault="True"
+                            Click="SubmitButton_Click"
+                            AutomationProperties.Name="Sign in">
+                        <controls:ActionButtonContent Text="Sign in" ReservedText="Creating account…" IconSource="/Resources/Icons/arrow-right-dark.svg" IconPlacement="Right"/>
+                    </Button>
+                </StackPanel>
+            </materialDesign:Card>
+        </StackPanel>
+    </Grid>
+</Window>
