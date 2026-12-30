@@ -1,0 +1,14 @@
+bin/
+obj/
+artifacts/
+Tests/**/bin/
+Tests/**/obj/
+*.user
+.vs/
+Backup/
+*.bak
+UpgradeLog.htm
+.freebuff/
+keyauth.local.json
+LuaTools/java/
+LuaTools/java21/

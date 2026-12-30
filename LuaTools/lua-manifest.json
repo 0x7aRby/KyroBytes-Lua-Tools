@@ -1,0 +1,39 @@
+{
+  "architecture": "win-x64",
+  "source": "Unmodified official Lua sources",
+  "compiler": "MSVC 19.52.37029 /O2 /MT /D_CRT_SECURE_NO_WARNINGS",
+  "runtimes": [
+    {
+      "version": "5.1.5",
+      "directory": "lua51",
+      "sourceUrl": "https://www.lua.org/ftp/lua-5.1.5.tar.gz",
+      "sourceSha256": "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333",
+      "luaSha256": "31c89d4a2cf3e0fdf1d693d65d2857c6a42260489d5854801167507c1d55798a",
+      "luacSha256": "bff7257d2d3d4942b2d37b723ee108f80094dd0d75b647678965c9a60399dc5a"
+    },
+    {
+      "version": "5.2.4",
+      "directory": "lua52",
+      "sourceUrl": "https://www.lua.org/ftp/lua-5.2.4.tar.gz",
+      "sourceSha256": "b9e2e4aad6789b3b63a056d442f7b39f0ecfca3ae0f1fc0ae4e9614401b69f4b",
+      "luaSha256": "ab783894e248eb1035debac9c9ed9481e0748d7c55d13776a9f57df083581cb9",
+      "luacSha256": "e482a90371c4e2d2e5095e4e69d6e986ca919bd49b7a98c789c8664da5ce28d1"
+    },
+    {
+      "version": "5.3.6",
+      "directory": "lua53",
+      "sourceUrl": "https://www.lua.org/ftp/lua-5.3.6.tar.gz",
+      "sourceSha256": "fc5fd69bb8736323f026672b1b7235da613d7177e72558893a0bdcd320466d60",
+      "luaSha256": "962a68c0a1b64ffa285521da459819b65020e49a167d73ae114762b86b6de38f",
+      "luacSha256": "1f2f274bc83b610490e3655fdc54dad86e0973e076fe8cce5b58eeeeac9f6af6"
+    },
+    {
+      "version": "5.4.9",
+      "directory": "lua54",
+      "sourceUrl": "https://www.lua.org/ftp/lua-5.4.9.tar.gz",
+      "sourceSha256": "2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6",
+      "luaSha256": "f3c10563d54195798437a25a75433a12d0b8d4ea2cf8d322ad350938c518ab59",
+      "luacSha256": "545c498171a91c20481374e29f46fd481715ec59a0f298fc48a080c137aa7fbf"
+    }
+  ]
+}
